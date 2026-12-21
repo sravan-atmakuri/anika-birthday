@@ -307,6 +307,25 @@
 
         .result-msg p { color: #9B72B0; font-size: 1rem; line-height: 1.5; }
 
+        /* ─── GIFT EMAIL BOX ─── */
+        .gift-email-box {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(201,166,255,0.15);
+            border: 2px dashed #C9A6FF;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .gift-email {
+            font-weight: 800;
+            color: var(--purple);
+            word-break: break-all;
+        }
+
         /* ─── GIFT GRID ─── */
         .gift-grid {
             display: grid;
@@ -424,22 +443,26 @@
     <div class="section-inner">
         <div class="card">
             <div class="card-title">🎁 Gift Registry</div>
-            <p class="note">Your presence is the greatest gift! But if you'd like to celebrate Anika with something special, here are some ideas 💜</p>
+            <p class="note">Your presence is the greatest gift! But if you'd like to celebrate Anika, send a digital gift card to 💜</p>
+            <div class="gift-email-box">
+                <span>📧</span>
+                <span class="gift-email">arkandala07@gmail.com</span>
+            </div>
             <div class="gift-grid">
-                <a class="gift-item" href="https://www.amazon.com/gift-cards" target="_blank">
+                <a class="gift-item" href="https://www.amazon.com/gift-cards/b?node=2238192011" target="_blank">
                     <span class="gift-icon">📦</span>
                     <span class="gift-name">Amazon</span>
-                    <span class="gift-sub">Gift Card</span>
+                    <span class="gift-sub">Email Gift Card</span>
                 </a>
-                <a class="gift-item" href="https://www.target.com/c/gift-cards/-/N-5xszt" target="_blank">
+                <a class="gift-item" href="https://www.target.com/c/egiftcards-gift-cards/-/N-55r3r" target="_blank">
                     <span class="gift-icon">🎯</span>
                     <span class="gift-name">Target</span>
-                    <span class="gift-sub">Gift Card</span>
+                    <span class="gift-sub">eGift Card</span>
                 </a>
-<a class="gift-item" href="https://www.walmart.com/cp/gift-cards/96894" target="_blank">
+                <a class="gift-item" href="https://www.walmart.com/browse/gift-cards/egift-cards/5440030_1221606" target="_blank">
                     <span class="gift-icon">🛒</span>
                     <span class="gift-name">Walmart</span>
-                    <span class="gift-sub">Gift Card</span>
+                    <span class="gift-sub">eGift Card</span>
                 </a>
             </div>
         </div>
