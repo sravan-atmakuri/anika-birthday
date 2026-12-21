@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anika's 2nd Birthday 🦄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #FF9ED2;
+            --lavender: #C9A6FF;
+            --mint: #A6F0D0;
+            --peach: #FFD6A5;
+            --gold: #FFE566;
+            --purple: #7B4FA6;
+            --text: #5B3A6B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFE5F5 0%, #EFE5FF 30%, #E5F5FF 60%, #FFF0FA 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ── Blended photo on the right ── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: url('anika.jpg') center top / cover no-repeat;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 25%, rgba(0,0,0,0.75) 55%, black 100%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 25%, rgba(0,0,0,0.75) 55%, black 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ── Floating sparkles ── */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 0;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10%  { opacity: 0.8; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(-120px) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* ── Layout ── */
+        .container {
+            max-width: 620px;
+            margin: 0 0 0 13%;
+            padding: 2.5rem 1.2rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 0 auto; }
+
+            body::before {
+                width: 100%;
+                background: url('anika.jpg') center 30% / cover no-repeat;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.18) 80%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.18) 80%, transparent 100%);
+            }
+        }
+
+        /* ── Header ── */
+        .header { text-align: center; margin-bottom: 2rem; }
+
+        .unicorn {
+            font-size: 5.5rem;
+            display: block;
+            animation: unicornBounce 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(201,166,255,0.5));
+            line-height: 1;
+        }
+
+        @keyframes unicornBounce {
+            0%, 100% { transform: translateY(0) rotate(-6deg); }
+            50%       { transform: translateY(-18px) rotate(6deg); }
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FF6EB4 0%, #A855F7 40%, #3B82F6 70%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0.8rem 0 0.3rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--purple);
+            font-weight: 700;
+            margin-top: 0.3rem;
+        }
+
+        .rainbow-bar {
+            height: 7px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #FF6B6B, #FF9E6B, #FFE566, #A6F0D0, #A5D8FF, #C9A6FF, #FF9ED2);
+            margin: 1.6rem 0;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 8px 32px rgba(201,166,255,0.18), 0 2px 8px rgba(255,158,210,0.1);
+            border: 2px solid rgba(255,255,255,0.95);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF9ED2, #C9A6FF, #A5D8FF, #A6F0D0);
+        }
+
+        .card-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+        }
+
+        /* ── Party details ── */
+        .details { list-style: none; display: grid; gap: 0.9rem; }
+
+        .details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-icon { font-size: 1.3rem; min-width: 2rem; text-align: center; padding-top: 1px; }
+
+        .detail-label {
+            font-weight: 800;
+            color: var(--purple);
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1px;
+        }
+
+        /* ── Form ── */
+        .note {
+            font-size: 0.92rem;
+            color: #9B72B0;
+            margin-bottom: 1.4rem;
+            line-height: 1.5;
+        }
+
+        .form-group { margin-bottom: 1.1rem; }
+
+        label {
+            display: block;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            font-size: 0.93rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E8D5FF;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            background: rgba(255,255,255,0.9);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #C9A6FF;
+            box-shadow: 0 0 0 3px rgba(201,166,255,0.25);
+        }
+
+        textarea { resize: vertical; min-height: 80px; }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FF9ED2, #C9A6FF 60%, #A5D8FF);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 18px rgba(201,166,255,0.45);
+            margin-top: 0.4rem;
+        }
+
+        .btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,166,255,0.55); }
+        .btn:active { transform: translateY(0); }
+        .btn:disabled { opacity: 0.75; cursor: default; transform: none; }
+
+        /* ── Success / Decline ── */
+        .result-msg {
+            display: none;
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .result-msg .r-icon {
+            font-size: 4rem;
+            animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: block;
+        }
+
+        @keyframes pop {
+            0%   { transform: scale(0); }
+            70%  { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .result-msg h3 {
+            font-family: 'Pacifico', cursive;
+            color: var(--text);
+            font-size: 1.5rem;
+            margin: 0.8rem 0 0.4rem;
+        }
+
+        .result-msg p { color: #9B72B0; font-size: 1rem; line-height: 1.5; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            color: #B08CC0;
+            font-size: 0.88rem;
+            padding: 0.5rem;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .title { font-size: 2.2rem; }
+            .unicorn { font-size: 4rem; }
+            .card { padding: 1.4rem 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="sparkle-container"></div>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <span class="unicorn">🦄</span>
+        <h1 class="title">Anika Vrinda Kandala Turns 2!</h1>
+        <p class="subtitle">You're invited to a magical unicorn celebration ✨</p>
+        <div class="rainbow-bar"></div>
+    </div>
+
+    <!-- Party Details -->
+    <div class="card">
+        <div class="card-title">🎉 Party Details</div>
+        <ul class="details">
+            <li>
+                <span class="detail-icon">👧</span>
+                <div>
+                    <span class="detail-label">Celebrating</span>
+                    Anika's 2nd Birthday
+                </div>
+            </li>
+            <li>
+                <span class="detail-icon">📅</span>
+                <div>
+                    <span class="detail-label">Date</span>
+                    Sunday, 27th December 2026
+                </div>
+            </li>
+            <li>
+                <span class="detail-icon">🕖</span>
+                <div>
+                    <span class="detail-label">Time</span>
+                    7:00 PM – 10:00 PM
+                </div>
+            </li>
+            <li>
+                <span class="detail-icon">🎂</span>
+                <div>
+                    <span class="detail-label">Evening</span>
+                    Cake cutting & dinner to follow
+                </div>
+            </li>
+            <li>
+                <span class="detail-icon">📍</span>
+                <div>
+                    <span class="detail-label">Venue</span>
+                    <a href="https://share.google/NZ3cGc1X8GIcCl0Ui" target="_blank" style="color:var(--purple); text-decoration:underline; text-underline-offset:3px;">NYC Bagels &amp; Bowls</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- RSVP Form -->
+    <div class="card">
+        <div class="card-title">💌 RSVP</div>
+        <p class="note">
+            Kindly confirm your attendance by <strong>24th December</strong> so we can make it extra magical! 🌟
+        </p>
+
+        <form id="rsvp-form">
+            <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="attending">Will you be attending? *</label>
+                <select id="attending" required>
+                    <option value="">— Please select —</option>
+                    <option value="Yes">Yes, I'll be there! 🎉</option>
+                    <option value="No">Sorry, can't make it 😢</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="guests-group" style="display:none">
+                <label for="guests">Number of people attending *</label>
+                <input type="number" id="guests" placeholder="e.g. 2" min="1" max="20" value="1">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone number (optional)</label>
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <span style="padding:0.75rem 0.9rem; background:rgba(255,255,255,0.9); border:2px solid #E8D5FF; border-radius:12px; font-family:'Nunito',sans-serif; font-size:1rem; color:var(--text); font-weight:700; white-space:nowrap;">+1</span>
+                    <input type="tel" id="phone" placeholder="(555) 000-0000" style="flex:1;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Leave a birthday wish for Anika 🦄</label>
+                <textarea id="message" placeholder="Write something sweet..."></textarea>
+            </div>
+
+            <button type="submit" class="btn" id="submit-btn">Send RSVP ✨</button>
+        </form>
+
+        <div class="result-msg" id="success-msg">
+            <span class="r-icon">🌈</span>
+            <h3>Yay! See you there!</h3>
+            <p>Your RSVP is confirmed. We can't wait to celebrate Anika's big day with you! 🦄✨</p>
+        </div>
+
+        <div class="result-msg" id="decline-msg">
+            <span class="r-icon">💜</span>
+            <h3>We'll miss you!</h3>
+            <p>Thanks for letting us know. We'll celebrate virtually and save you some cake! 🎂</p>
+        </div>
+    </div>
+
+    <div class="footer">Made with 💜 for Anika's magical day</div>
+</div>
+
+<script>
+    // ─────────────────────────────────────────────
+    //  Replace this with your deployed Apps Script URL
+    //  (see apps-script.js and SETUP.md for instructions)
+    // ─────────────────────────────────────────────
+    const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+
+    // ── Sparkles ──
+    const SPARKLES = ['✨','⭐','🌟','💫','🌸','🎀','💜','💗','🦋','🌈'];
+    const sparkleContainer = document.getElementById('sparkle-container');
+
+    function spawnSparkle() {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = SPARKLES[Math.floor(Math.random() * SPARKLES.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 0.9 + 0.6) + 'rem';
+        const dur = Math.random() * 7 + 7;
+        el.style.animationDuration = dur + 's';
+        el.style.animationDelay = (Math.random() * 3) + 's';
+        sparkleContainer.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 3) * 1000);
+    }
+
+    // Initial burst + ongoing
+    for (let i = 0; i < 10; i++) spawnSparkle();
+    setInterval(spawnSparkle, 700);
+
+    // ── Show/hide guest count ──
+    document.getElementById('attending').addEventListener('change', function () {
+        document.getElementById('guests-group').style.display =
+            this.value === 'Yes' ? 'block' : 'none';
+    });
+
+    // ── Form submission ──
+    document.getElementById('rsvp-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const attending = document.getElementById('attending').value;
+        const isAttending = attending === 'Yes';
+        const btn = document.getElementById('submit-btn');
+
+        const payload = {
+            name:      document.getElementById('name').value.trim(),
+            attending: isAttending ? 'Yes 🎉' : 'No 😢',
+            guests:    isAttending ? document.getElementById('guests').value : '0',
+            phone:     document.getElementById('phone').value.trim() ? '+1 ' + document.getElementById('phone').value.trim() : '',
+            message:   document.getElementById('message').value.trim(),
+            timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+        };
+
+        btn.textContent = 'Sending… 🌟';
+        btn.disabled = true;
+
+        try {
+            // mode: 'no-cors' is required for Apps Script — response is opaque but data is received
+            await fetch(APPS_SCRIPT_URL, {
+                method:  'POST',
+                mode:    'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(payload)
+            });
+        } catch (_) {
+            // With no-cors the fetch may throw — treat as sent
+        }
+
+        document.getElementById('rsvp-form').style.display = 'none';
+        document.getElementById(isAttending ? 'success-msg' : 'decline-msg').style.display = 'block';
+    });
+</script>
+</body>
+</html>
