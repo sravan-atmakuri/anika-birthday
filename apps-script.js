@@ -35,7 +35,7 @@ function doPost(e) {
 
     // ── Email notification ──
     MailApp.sendEmail({
-      to:       'sravan50@gmail.com',   // ← change to your brother's email when ready
+      to:       'arkandala07@gmail.com',
       subject:  '🦄 New RSVP for Anika\'s Birthday!',
       htmlBody: `
         <div style="font-family: Arial, sans-serif; max-width: 520px; color: #5B3A6B;">

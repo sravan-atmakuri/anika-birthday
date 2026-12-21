@@ -307,6 +307,46 @@
 
         .result-msg p { color: #9B72B0; font-size: 1rem; line-height: 1.5; }
 
+        /* ─── GIFT GRID ─── */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        .gift-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 1rem 0.8rem;
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #E8D5FF;
+            border-radius: 16px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .gift-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(201,166,255,0.3);
+            border-color: #C9A6FF;
+        }
+
+        .gift-icon { font-size: 2rem; }
+
+        .gift-name {
+            font-weight: 800;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .gift-sub {
+            font-size: 0.78rem;
+            color: #9B72B0;
+            font-weight: 600;
+        }
+
         /* ─── FOOTER ─── */
         .footer {
             text-align: center;
@@ -375,6 +415,38 @@
                     </div>
                 </li>
             </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ── GIFT REGISTRY ── -->
+<section class="section" style="padding-top:0;">
+    <div class="section-inner">
+        <div class="card">
+            <div class="card-title">🎁 Gift Registry</div>
+            <p class="note">Your presence is the greatest gift! But if you'd like to celebrate Anika with something special, here are some ideas 💜</p>
+            <div class="gift-grid">
+                <a class="gift-item" href="https://www.amazon.com/gift-cards" target="_blank">
+                    <span class="gift-icon">📦</span>
+                    <span class="gift-name">Amazon</span>
+                    <span class="gift-sub">Gift Card</span>
+                </a>
+                <a class="gift-item" href="https://www.target.com/gift-cards" target="_blank">
+                    <span class="gift-icon">🎯</span>
+                    <span class="gift-name">Target</span>
+                    <span class="gift-sub">Gift Card</span>
+                </a>
+                <a class="gift-item" href="https://www.buybuybaby.com/store/category/gift-cards/29594" target="_blank">
+                    <span class="gift-icon">👶</span>
+                    <span class="gift-name">buybuy BABY</span>
+                    <span class="gift-sub">Gift Card</span>
+                </a>
+                <a class="gift-item" href="https://www.walmart.com/cp/gift-cards/96894" target="_blank">
+                    <span class="gift-icon">🛒</span>
+                    <span class="gift-name">Walmart</span>
+                    <span class="gift-sub">Gift Card</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
