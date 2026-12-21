@@ -460,11 +460,6 @@
                     <span class="gift-name">Target</span>
                     <span class="gift-sub">eGift Card</span>
                 </a>
-                <a class="gift-item" href="https://www.walmart.com/cp/gift-cards/96894" target="_blank">
-                    <span class="gift-icon">🛒</span>
-                    <span class="gift-name">Walmart</span>
-                    <span class="gift-sub">eGift Card</span>
-                </a>
             </div>
         </div>
     </div>
@@ -490,6 +485,7 @@
                     <select id="attending" required>
                         <option value="">— Please select —</option>
                         <option value="Yes">Yes, I'll be there! 🎉</option>
+                        <option value="Tentative">Tentative — not sure yet 🤔</option>
                         <option value="No">Sorry, can't make it 😢</option>
                     </select>
                 </div>
@@ -499,13 +495,6 @@
                     <input type="number" id="guests" placeholder="e.g. 2" min="1" max="20" value="1">
                 </div>
 
-                <div class="form-group">
-                    <label for="phone">Phone number (optional)</label>
-                    <div class="phone-wrap">
-                        <span class="phone-prefix">+1</span>
-                        <input type="tel" id="phone" placeholder="(555) 000-0000" style="flex:1;">
-                    </div>
-                </div>
 
                 <div class="form-group">
                     <label for="message">Leave a birthday wish for Anika 🦄</label>
@@ -558,7 +547,7 @@
     // ── Show/hide guest count ──
     document.getElementById('attending').addEventListener('change', function () {
         document.getElementById('guests-group').style.display =
-            this.value === 'Yes' ? 'block' : 'none';
+            (this.value === 'Yes' || this.value === 'Tentative') ? 'block' : 'none';
     });
 
     // ── Form submission ──
@@ -567,13 +556,13 @@
 
         const attending = document.getElementById('attending').value;
         const isAttending = attending === 'Yes';
+        const isTentative = attending === 'Tentative';
         const btn = document.getElementById('submit-btn');
 
         const payload = {
             name:      document.getElementById('name').value.trim(),
-            attending: isAttending ? 'Yes 🎉' : 'No 😢',
-            guests:    isAttending ? document.getElementById('guests').value : '0',
-            phone:     document.getElementById('phone').value.trim() ? '+1 ' + document.getElementById('phone').value.trim() : '',
+            attending: isAttending ? 'Yes 🎉' : isTentative ? 'Tentative 🤔' : 'No 😢',
+            guests:    (isAttending || isTentative) ? document.getElementById('guests').value : '0',
             message:   document.getElementById('message').value.trim(),
             timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
         };
