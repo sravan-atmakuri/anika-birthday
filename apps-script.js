@@ -24,7 +24,7 @@ function getAnkaSheet() {
   var sheet = ss.getSheetByName(TAB_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(TAB_NAME);
-    sheet.appendRow(['Timestamp', 'Name', 'Attending', 'Guests', 'Phone', 'Birthday Wish']);
+    sheet.appendRow(['Timestamp', 'Name', 'Attending', 'Guests', 'Birthday Wish']);
     sheet.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#C9A6FF').setFontColor('#fff');
     sheet.setFrozenRows(1);
   }
@@ -42,7 +42,6 @@ function doPost(e) {
       data.name,
       data.attending,
       data.guests,
-      data.phone   || '—',
       data.message || '—'
     ]);
 
@@ -57,7 +56,6 @@ function doPost(e) {
             <tr><td style="font-weight:bold;width:130px;">Name</td>      <td>${data.name}</td></tr>
             <tr><td style="font-weight:bold;">Attending</td>  <td>${data.attending}</td></tr>
             <tr><td style="font-weight:bold;">Guests</td>     <td>${data.guests}</td></tr>
-            <tr><td style="font-weight:bold;">Phone</td>      <td>${data.phone || '—'}</td></tr>
             <tr><td style="font-weight:bold;">Wish</td>       <td>${data.message || '—'}</td></tr>
             <tr><td style="font-weight:bold;">Submitted</td>  <td>${data.timestamp}</td></tr>
           </table>
@@ -107,7 +105,6 @@ function sendDailyDigest() {
         <td style="padding:6px 10px;">${row[1]}</td>
         <td style="padding:6px 10px;">${row[2]}</td>
         <td style="padding:6px 10px;text-align:center;">${row[3]}</td>
-        <td style="padding:6px 10px;">${row[4]}</td>
       </tr>`;
   }
 
@@ -138,7 +135,6 @@ function sendDailyDigest() {
               <th style="padding:8px 10px;text-align:left;">Name</th>
               <th style="padding:8px 10px;text-align:left;">Attending</th>
               <th style="padding:8px 10px;text-align:center;">Guests</th>
-              <th style="padding:8px 10px;text-align:left;">Phone</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
